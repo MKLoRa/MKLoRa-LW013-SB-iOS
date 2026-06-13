@@ -554,6 +554,96 @@
                  failedBlock:failedBlock];
 }
 
++ (void)ad_readAlarmExitByReportMaxCountWithType:(mk_ad_alarmType)alarmType
+                                        sucBlock:(void (^)(id returnData))sucBlock
+                                     failedBlock:(void (^)(NSError *error))failedBlock {
+    NSString *cmd = @"0604";
+    mk_ad_taskOperationID taskID = mk_ad_taskReadAlarm1ExitByReportMaxCountOperation;
+    if (alarmType == mk_ad_alarmType2) {
+        cmd = @"0614";
+        taskID = mk_ad_taskReadAlarm2ExitByReportMaxCountOperation;
+    }else if (alarmType == mk_ad_alarmType3) {
+        cmd = @"0624";
+        taskID = mk_ad_taskReadAlarm3ExitByReportMaxCountOperation;
+    }
+    [self readDataWithTaskID:taskID
+                     cmdFlag:cmd
+                    sucBlock:sucBlock
+                 failedBlock:failedBlock];
+}
+
++ (void)ad_readAlarmExitByReportIntervalWithType:(mk_ad_alarmType)alarmType
+                                        sucBlock:(void (^)(id returnData))sucBlock
+                                     failedBlock:(void (^)(NSError *error))failedBlock {
+    NSString *cmd = @"0605";
+    mk_ad_taskOperationID taskID = mk_ad_taskReadAlarm1ExitByReportIntervalOperation;
+    if (alarmType == mk_ad_alarmType2) {
+        cmd = @"0615";
+        taskID = mk_ad_taskReadAlarm2ExitByReportIntervalOperation;
+    }else if (alarmType == mk_ad_alarmType3) {
+        cmd = @"0625";
+        taskID = mk_ad_taskReadAlarm3ExitByReportIntervalOperation;
+    }
+    [self readDataWithTaskID:taskID
+                     cmdFlag:cmd
+                    sucBlock:sucBlock
+                 failedBlock:failedBlock];
+}
+
++ (void)ad_readAlarmExitByAlarmMaxDurationWithType:(mk_ad_alarmType)alarmType
+                                          sucBlock:(void (^)(id returnData))sucBlock
+                                       failedBlock:(void (^)(NSError *error))failedBlock {
+    NSString *cmd = @"0606";
+    mk_ad_taskOperationID taskID = mk_ad_taskReadAlarm1ExitByAlarmMaxDurationOperation;
+    if (alarmType == mk_ad_alarmType2) {
+        cmd = @"0616";
+        taskID = mk_ad_taskReadAlarm2ExitByAlarmMaxDurationOperation;
+    }else if (alarmType == mk_ad_alarmType3) {
+        cmd = @"0626";
+        taskID = mk_ad_taskReadAlarm3ExitByAlarmMaxDurationOperation;
+    }
+    [self readDataWithTaskID:taskID
+                     cmdFlag:cmd
+                    sucBlock:sucBlock
+                 failedBlock:failedBlock];
+}
+
++ (void)ad_readAlarmExitByAlarmReportIntervalWithType:(mk_ad_alarmType)alarmType
+                                             sucBlock:(void (^)(id returnData))sucBlock
+                                          failedBlock:(void (^)(NSError *error))failedBlock {
+    NSString *cmd = @"0607";
+    mk_ad_taskOperationID taskID = mk_ad_taskReadAlarm1ExitByAlarmReportIntervalOperation;
+    if (alarmType == mk_ad_alarmType2) {
+        cmd = @"0617";
+        taskID = mk_ad_taskReadAlarm2ExitByAlarmReportIntervalOperation;
+    }else if (alarmType == mk_ad_alarmType3) {
+        cmd = @"0627";
+        taskID = mk_ad_taskReadAlarm3ExitByAlarmReportIntervalOperation;
+    }
+    [self readDataWithTaskID:taskID
+                     cmdFlag:cmd
+                    sucBlock:sucBlock
+                 failedBlock:failedBlock];
+}
+
++ (void)ad_readAlarmReportingDataLogicWithType:(mk_ad_alarmType)alarmType
+                                      sucBlock:(void (^)(id returnData))sucBlock
+                                   failedBlock:(void (^)(NSError *error))failedBlock {
+    NSString *cmd = @"0608";
+    mk_ad_taskOperationID taskID = mk_ad_taskReadAlarm1ReportingDataLogicOperation;
+    if (alarmType == mk_ad_alarmType2) {
+        cmd = @"0618";
+        taskID = mk_ad_taskReadAlarm2ReportingDataLogicOperation;
+    }else if (alarmType == mk_ad_alarmType3) {
+        cmd = @"0628";
+        taskID = mk_ad_taskReadAlarm3ReportingDataLogicOperation;
+    }
+    [self readDataWithTaskID:taskID
+                     cmdFlag:cmd
+                    sucBlock:sucBlock
+                 failedBlock:failedBlock];
+}
+
 #pragma mark - private method
 
 + (void)readDataWithTaskID:(mk_ad_taskOperationID)taskID

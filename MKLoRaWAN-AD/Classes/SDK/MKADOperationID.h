@@ -116,14 +116,31 @@ typedef NS_ENUM(NSInteger, mk_ad_taskOperationID) {
     mk_ad_taskReadBuzzerTypeAlarm1TriggerOperation,         //读取事件类型1蜂鸣器类型
     mk_ad_taskReadAlarm1ExitLongPressTimeOperation,         //读取时间类型1解除报警按键时长
     mk_ad_taskReadAlarm1ReportIntervalOperation,            //读取时间类型1上报间隔
+    mk_ad_taskReadAlarm1ExitByReportMaxCountOperation,      //读取事件类型1按次数退出状态下定位次数
+    mk_ad_taskReadAlarm1ExitByReportIntervalOperation,      //读取事件类型1按次数退出状态下上报间隔
+    mk_ad_taskReadAlarm1ExitByAlarmMaxDurationOperation,    //读取事件类型1按超时时间退出状态下时长
+    mk_ad_taskReadAlarm1ExitByAlarmReportIntervalOperation, //读取事件类型1按超时时间退出状态下上报间隔
+    mk_ad_taskReadAlarm1ReportingDataLogicOperation,        //读取事件类型1退出逻辑
+    
     mk_ad_taskReadAlarm2FunctionSwitchOperation,            //读取事件类型2开关状态
     mk_ad_taskReadBuzzerTypeAlarm2TriggerOperation,         //读取事件类型2蜂鸣器类型
     mk_ad_taskReadAlarm2ExitLongPressTimeOperation,         //读取时间类型2解除报警按键时长
     mk_ad_taskReadAlarm2ReportIntervalOperation,            //读取时间类型2上报间隔
+    mk_ad_taskReadAlarm2ExitByReportMaxCountOperation,      //读取事件类型2按次数退出状态下定位次数
+    mk_ad_taskReadAlarm2ExitByReportIntervalOperation,      //读取事件类型2按次数退出状态下上报间隔
+    mk_ad_taskReadAlarm2ExitByAlarmMaxDurationOperation,    //读取事件类型2按超时时间退出状态下时长
+    mk_ad_taskReadAlarm2ExitByAlarmReportIntervalOperation, //读取事件类型2按超时时间退出状态下上报间隔
+    mk_ad_taskReadAlarm2ReportingDataLogicOperation,        //读取事件类型2退出逻辑
+    
     mk_ad_taskReadAlarm3FunctionSwitchOperation,            //读取事件类型3开关状态
     mk_ad_taskReadBuzzerTypeAlarm3TriggerOperation,         //读取事件类型3蜂鸣器类型
     mk_ad_taskReadAlarm3ExitLongPressTimeOperation,         //读取时间类型3解除报警按键时长
     mk_ad_taskReadAlarm3ReportIntervalOperation,            //读取时间类型3上报间隔
+    mk_ad_taskReadAlarm3ExitByReportMaxCountOperation,      //读取事件类型3按次数退出状态下定位次数
+    mk_ad_taskReadAlarm3ExitByReportIntervalOperation,      //读取事件类型3按次数退出状态下上报间隔
+    mk_ad_taskReadAlarm3ExitByAlarmMaxDurationOperation,    //读取事件类型3按超时时间退出状态下时长
+    mk_ad_taskReadAlarm3ExitByAlarmReportIntervalOperation, //读取事件类型3按超时时间退出状态下上报间隔
+    mk_ad_taskReadAlarm3ReportingDataLogicOperation,        //读取事件类型3退出逻辑
     
 #pragma mark - 设备LoRa参数配置
     mk_ad_taskConfigRegionOperation,                    //配置LoRaWAN的region
@@ -152,12 +169,29 @@ typedef NS_ENUM(NSInteger, mk_ad_taskOperationID) {
     mk_ad_taskConfigBuzzerTypeAlarm1TriggerOperation,         //配置事件类型1蜂鸣器类型
     mk_ad_taskConfigAlarm1ExitLongPressTimeOperation,         //配置事件类型1解除报警按键时长
     mk_ad_taskConfigAlarm1ReportIntervalOperation,            //配置事件类型1上报间隔
+    mk_ad_taskConfigAlarm1ExitByReportMaxCountOperation,      //配置事件类型1按次数退出状态下定位次数
+    mk_ad_taskConfigAlarm1ExitByReportIntervalOperation,      //配置事件类型1按次数退出状态下上报间隔
+    mk_ad_taskConfigAlarm1ExitByAlarmMaxDurationOperation,    //配置事件类型1按超时时间退出状态下时长
+    mk_ad_taskConfigAlarm1ExitByAlarmReportIntervalOperation,   //配置事件类型1按超时时间退出状态下上报间隔
+    mk_ad_taskConfigAlarm1ReportingDataLogicOperation,        //配置事件类型1退出逻辑
+    
     mk_ad_taskConfigAlarm2FunctionSwitchOperation,            //配置事件类型2开关状态
     mk_ad_taskConfigBuzzerTypeAlarm2TriggerOperation,         //配置事件类型2蜂鸣器类型
     mk_ad_taskConfigAlarm2ExitLongPressTimeOperation,         //配置事件类型2解除报警按键时长
     mk_ad_taskConfigAlarm2ReportIntervalOperation,            //配置事件类型2上报间隔
+    mk_ad_taskConfigAlarm2ExitByReportMaxCountOperation,      //配置事件类型2按次数退出状态下定位次数
+    mk_ad_taskConfigAlarm2ExitByReportIntervalOperation,      //配置事件类型2按次数退出状态下上报间隔
+    mk_ad_taskConfigAlarm2ExitByAlarmMaxDurationOperation,    //配置事件类型2按超时时间退出状态下时长
+    mk_ad_taskConfigAlarm2ExitByAlarmReportIntervalOperation,   //配置事件类型2按超时时间退出状态下上报间隔
+    mk_ad_taskConfigAlarm2ReportingDataLogicOperation,        //配置事件类型2退出逻辑
+    
     mk_ad_taskConfigAlarm3FunctionSwitchOperation,            //配置事件类型3开关状态
     mk_ad_taskConfigBuzzerTypeAlarm3TriggerOperation,         //配置事件类型3蜂鸣器类型
     mk_ad_taskConfigAlarm3ExitLongPressTimeOperation,         //配置事件类型3解除报警按键时长
     mk_ad_taskConfigAlarm3ReportIntervalOperation,            //配置事件类型3上报间隔
+    mk_ad_taskConfigAlarm3ExitByReportMaxCountOperation,      //配置事件类型3按次数退出状态下定位次数
+    mk_ad_taskConfigAlarm3ExitByReportIntervalOperation,      //配置事件类型3按次数退出状态下上报间隔
+    mk_ad_taskConfigAlarm3ExitByAlarmMaxDurationOperation,    //配置事件类型3按超时时间退出状态下时长
+    mk_ad_taskConfigAlarm3ExitByAlarmReportIntervalOperation,   //配置事件类型3按超时时间退出状态下上报间隔
+    mk_ad_taskConfigAlarm3ReportingDataLogicOperation,        //配置事件类型3退出逻辑
 };

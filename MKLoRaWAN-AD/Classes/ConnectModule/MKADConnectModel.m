@@ -26,6 +26,11 @@
 /// 设备类型
 @property (nonatomic, copy)NSString *deviceType;
 
+/// V1.0.7之后支持Alarm Type Settings新协议
+@property (nonatomic, assign)BOOL isV107;
+
+@property (nonatomic, copy)NSString *firmware;
+
 @end
 
 @implementation MKADConnectModel
@@ -68,7 +73,14 @@
             [self operationFailedMsg:@"Config Date Error" completeBlock:failedBlock];
             return;
         }
+        if (![self readFirmware]) {
+            [self operationFailedMsg:@"Read Firmware Error" completeBlock:failedBlock];
+            return;
+        }
         self.deviceType = deviceType;
+        NSString *tempFirmware = [self.firmware stringByReplacingOccurrencesOfString:@"V" withString:@""];
+        tempFirmware = [tempFirmware stringByReplacingOccurrencesOfString:@"." withString:@""];
+        self.isV107 = ([tempFirmware integerValue] >= 107);
         moko_dispatch_main_safe(^{
             if (sucBlock) {
                 sucBlock();
@@ -119,6 +131,19 @@
     long long recordTime = [[NSDate date] timeIntervalSince1970];
     [MKADInterface ad_configDeviceTime:recordTime sucBlock:^{
         success = YES;
+        dispatch_semaphore_signal(self.semaphore);
+    } failedBlock:^(NSError * _Nonnull error) {
+        dispatch_semaphore_signal(self.semaphore);
+    }];
+    dispatch_semaphore_wait(self.semaphore, DISPATCH_TIME_FOREVER);
+    return success;
+}
+
+- (BOOL)readFirmware {
+    __block BOOL success = NO;
+    [MKADInterface ad_readFirmwareWithSucBlock:^(id  _Nonnull returnData) {
+        success = YES;
+        self.firmware = returnData[@"result"][@"firmware"];
         dispatch_semaphore_signal(self.semaphore);
     } failedBlock:^(NSError * _Nonnull error) {
         dispatch_semaphore_signal(self.semaphore);

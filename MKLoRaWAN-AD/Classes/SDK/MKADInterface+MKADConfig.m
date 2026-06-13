@@ -777,6 +777,127 @@ static NSInteger const maxDataLen = 100;
                    failedBlock:failedBlock];
 }
 
++ (void)ad_configAlarmExitByReportMaxCount:(NSInteger)count
+                                 alarmType:(mk_ad_alarmType)alarmType
+                                  sucBlock:(void (^)(void))sucBlock
+                               failedBlock:(void (^)(NSError *error))failedBlock {
+    if (count < 1 || count > 255) {
+        [MKBLEBaseSDKAdopter operationParamsErrorBlock:failedBlock];
+        return;
+    }
+    NSString *cmd = @"0604";
+    mk_ad_taskOperationID taskID = mk_ad_taskConfigAlarm1ExitByReportMaxCountOperation;
+    if (alarmType == mk_ad_alarmType2) {
+        cmd = @"0614";
+        taskID = mk_ad_taskConfigAlarm2ExitByReportMaxCountOperation;
+    }else if (alarmType == mk_ad_alarmType3) {
+        cmd = @"0624";
+        taskID = mk_ad_taskConfigAlarm3ExitByReportMaxCountOperation;
+    }
+    NSString *value = [MKBLEBaseSDKAdopter fetchHexValue:count byteLen:1];
+    NSString *commandString = [NSString stringWithFormat:@"%@%@%@%@",@"ed01",cmd,@"01",value];
+    [self configDataWithTaskID:taskID
+                          data:commandString
+                      sucBlock:sucBlock
+                   failedBlock:failedBlock];
+}
+
++ (void)ad_configAlarmExitByReportInterval:(NSInteger)interval
+                                 alarmType:(mk_ad_alarmType)alarmType
+                                  sucBlock:(void (^)(void))sucBlock
+                               failedBlock:(void (^)(NSError *error))failedBlock {
+    if (interval < 10 || interval > 600) {
+        [MKBLEBaseSDKAdopter operationParamsErrorBlock:failedBlock];
+        return;
+    }
+    NSString *cmd = @"0605";
+    mk_ad_taskOperationID taskID = mk_ad_taskConfigAlarm1ExitByReportIntervalOperation;
+    if (alarmType == mk_ad_alarmType2) {
+        cmd = @"0615";
+        taskID = mk_ad_taskConfigAlarm2ExitByReportIntervalOperation;
+    }else if (alarmType == mk_ad_alarmType3) {
+        cmd = @"0625";
+        taskID = mk_ad_taskConfigAlarm3ExitByReportIntervalOperation;
+    }
+    NSString *value = [MKBLEBaseSDKAdopter fetchHexValue:interval byteLen:2];
+    NSString *commandString = [NSString stringWithFormat:@"%@%@%@%@",@"ed01",cmd,@"02",value];
+    [self configDataWithTaskID:taskID
+                          data:commandString
+                      sucBlock:sucBlock
+                   failedBlock:failedBlock];
+}
+
++ (void)ad_configAlarmExitByAlarmMaxDuration:(NSInteger)duration
+                                   alarmType:(mk_ad_alarmType)alarmType
+                                    sucBlock:(void (^)(void))sucBlock
+                                 failedBlock:(void (^)(NSError *error))failedBlock {
+    if (duration < 10 || duration > 65535) {
+        [MKBLEBaseSDKAdopter operationParamsErrorBlock:failedBlock];
+        return;
+    }
+    NSString *cmd = @"0606";
+    mk_ad_taskOperationID taskID = mk_ad_taskConfigAlarm1ExitByAlarmMaxDurationOperation;
+    if (alarmType == mk_ad_alarmType2) {
+        cmd = @"0616";
+        taskID = mk_ad_taskConfigAlarm2ExitByAlarmMaxDurationOperation;
+    }else if (alarmType == mk_ad_alarmType3) {
+        cmd = @"0626";
+        taskID = mk_ad_taskConfigAlarm3ExitByAlarmMaxDurationOperation;
+    }
+    NSString *value = [MKBLEBaseSDKAdopter fetchHexValue:duration byteLen:2];
+    NSString *commandString = [NSString stringWithFormat:@"%@%@%@%@",@"ed01",cmd,@"02",value];
+    [self configDataWithTaskID:taskID
+                          data:commandString
+                      sucBlock:sucBlock
+                   failedBlock:failedBlock];
+}
+
++ (void)ad_configAlarmExitByAlarmReportInterval:(NSInteger)interval
+                                      alarmType:(mk_ad_alarmType)alarmType
+                                       sucBlock:(void (^)(void))sucBlock
+                                    failedBlock:(void (^)(NSError *error))failedBlock {
+    if (interval < 10 || interval > 600) {
+        [MKBLEBaseSDKAdopter operationParamsErrorBlock:failedBlock];
+        return;
+    }
+    NSString *cmd = @"0607";
+    mk_ad_taskOperationID taskID = mk_ad_taskConfigAlarm1ExitByAlarmReportIntervalOperation;
+    if (alarmType == mk_ad_alarmType2) {
+        cmd = @"0617";
+        taskID = mk_ad_taskConfigAlarm2ExitByAlarmReportIntervalOperation;
+    }else if (alarmType == mk_ad_alarmType3) {
+        cmd = @"0627";
+        taskID = mk_ad_taskConfigAlarm3ExitByAlarmReportIntervalOperation;
+    }
+    NSString *value = [MKBLEBaseSDKAdopter fetchHexValue:interval byteLen:2];
+    NSString *commandString = [NSString stringWithFormat:@"%@%@%@%@",@"ed01",cmd,@"02",value];
+    [self configDataWithTaskID:taskID
+                          data:commandString
+                      sucBlock:sucBlock
+                   failedBlock:failedBlock];
+}
+
++ (void)ad_configAlarmReportingDataLogic:(mk_ad_alarmReportingDataLogic)logic
+                               alarmType:(mk_ad_alarmType)alarmType
+                                sucBlock:(void (^)(void))sucBlock
+                             failedBlock:(void (^)(NSError *error))failedBlock {
+    NSString *cmd = @"0608";
+    mk_ad_taskOperationID taskID = mk_ad_taskConfigAlarm1ReportingDataLogicOperation;
+    if (alarmType == mk_ad_alarmType2) {
+        cmd = @"0618";
+        taskID = mk_ad_taskConfigAlarm2ReportingDataLogicOperation;
+    }else if (alarmType == mk_ad_alarmType3) {
+        cmd = @"0628";
+        taskID = mk_ad_taskConfigAlarm3ReportingDataLogicOperation;
+    }
+    NSString *value = [MKBLEBaseSDKAdopter fetchHexValue:logic byteLen:1];
+    NSString *commandString = [NSString stringWithFormat:@"%@%@%@%@",@"ed01",cmd,@"01",value];
+    [self configDataWithTaskID:taskID
+                          data:commandString
+                      sucBlock:sucBlock
+                   failedBlock:failedBlock];
+}
+
 #pragma mark - private method
 + (void)configDataWithTaskID:(mk_ad_taskOperationID)taskID
                         data:(NSString *)data

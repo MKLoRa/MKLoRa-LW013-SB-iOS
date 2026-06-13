@@ -19,7 +19,10 @@
 #import "MKNormalTextCell.h"
 #import "MKTextSwitchCell.h"
 
+#import "MKADConnectModel.h"
+
 #import "MKADAlarmTypeSettingsController.h"
+#import "MKADAlarmTypeSettingsV107Controller.h"
 
 @interface MKADAlarmReportSettingsController ()<UITableViewDelegate,
 UITableViewDataSource>
@@ -48,6 +51,12 @@ UITableViewDataSource>
 }
 
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
+    if ([MKADConnectModel shared].isV107) {
+        MKADAlarmTypeSettingsV107Controller *vc = [[MKADAlarmTypeSettingsV107Controller alloc] init];
+        vc.alartType = indexPath.row;
+        [self.navigationController pushViewController:vc animated:YES];
+        return;
+    }
     MKADAlarmTypeSettingsController *vc = [[MKADAlarmTypeSettingsController alloc] init];
     vc.alartType = indexPath.row;
     [self.navigationController pushViewController:vc animated:YES];

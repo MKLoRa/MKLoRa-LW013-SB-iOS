@@ -586,6 +586,36 @@ NSString *const mk_ad_contentKey = @"mk_ad_contentKey";
             @"interval":[MKBLEBaseSDKAdopter getDecimalStringWithHex:content range:NSMakeRange(0, content.length)],
         };
         operationID = mk_ad_taskReadAlarm1ReportIntervalOperation;
+    }else if ([cmd isEqualToString:@"0604"]) {
+        //读取事件类型1按次数退出状态下定位次数
+        resultDic = @{
+            @"count":[MKBLEBaseSDKAdopter getDecimalStringWithHex:content range:NSMakeRange(0, content.length)],
+        };
+        operationID = mk_ad_taskReadAlarm1ExitByReportMaxCountOperation;
+    }else if ([cmd isEqualToString:@"0605"]) {
+        //读取事件类型1按次数退出状态下上报间隔
+        resultDic = @{
+            @"interval":[MKBLEBaseSDKAdopter getDecimalStringWithHex:content range:NSMakeRange(0, content.length)],
+        };
+        operationID = mk_ad_taskReadAlarm1ExitByReportIntervalOperation;
+    }else if ([cmd isEqualToString:@"0606"]) {
+        //读取事件类型1按超时时间退出状态下时长
+        resultDic = @{
+            @"duration":[MKBLEBaseSDKAdopter getDecimalStringWithHex:content range:NSMakeRange(0, content.length)],
+        };
+        operationID = mk_ad_taskReadAlarm1ExitByAlarmMaxDurationOperation;
+    }else if ([cmd isEqualToString:@"0607"]) {
+        //读取事件类型1按超时时间退出状态下上报间隔
+        resultDic = @{
+            @"interval":[MKBLEBaseSDKAdopter getDecimalStringWithHex:content range:NSMakeRange(0, content.length)],
+        };
+        operationID = mk_ad_taskReadAlarm1ExitByAlarmReportIntervalOperation;
+    }else if ([cmd isEqualToString:@"0608"]) {
+        //读取事件类型1退出逻辑
+        resultDic = @{
+            @"logic":[MKBLEBaseSDKAdopter getDecimalStringWithHex:content range:NSMakeRange(0, content.length)],
+        };
+        operationID = mk_ad_taskReadAlarm1ReportingDataLogicOperation;
     }else if ([cmd isEqualToString:@"0610"]) {
         //读取事件类型2开关状态
         resultDic = @{
@@ -611,6 +641,36 @@ NSString *const mk_ad_contentKey = @"mk_ad_contentKey";
             @"interval":[MKBLEBaseSDKAdopter getDecimalStringWithHex:content range:NSMakeRange(0, content.length)],
         };
         operationID = mk_ad_taskReadAlarm2ReportIntervalOperation;
+    }else if ([cmd isEqualToString:@"0614"]) {
+        //读取事件类型2按次数退出状态下定位次数
+        resultDic = @{
+            @"count":[MKBLEBaseSDKAdopter getDecimalStringWithHex:content range:NSMakeRange(0, content.length)],
+        };
+        operationID = mk_ad_taskReadAlarm2ExitByReportMaxCountOperation;
+    }else if ([cmd isEqualToString:@"0615"]) {
+        //读取事件类型2按次数退出状态下上报间隔
+        resultDic = @{
+            @"interval":[MKBLEBaseSDKAdopter getDecimalStringWithHex:content range:NSMakeRange(0, content.length)],
+        };
+        operationID = mk_ad_taskReadAlarm2ExitByReportIntervalOperation;
+    }else if ([cmd isEqualToString:@"0616"]) {
+        //读取事件类型2按超时时间退出状态下时长
+        resultDic = @{
+            @"duration":[MKBLEBaseSDKAdopter getDecimalStringWithHex:content range:NSMakeRange(0, content.length)],
+        };
+        operationID = mk_ad_taskReadAlarm2ExitByAlarmMaxDurationOperation;
+    }else if ([cmd isEqualToString:@"0617"]) {
+        //读取事件类型2按超时时间退出状态下上报间隔
+        resultDic = @{
+            @"interval":[MKBLEBaseSDKAdopter getDecimalStringWithHex:content range:NSMakeRange(0, content.length)],
+        };
+        operationID = mk_ad_taskReadAlarm2ExitByAlarmReportIntervalOperation;
+    }else if ([cmd isEqualToString:@"0618"]) {
+        //读取事件类型2退出逻辑
+        resultDic = @{
+            @"logic":[MKBLEBaseSDKAdopter getDecimalStringWithHex:content range:NSMakeRange(0, content.length)],
+        };
+        operationID = mk_ad_taskReadAlarm2ReportingDataLogicOperation;
     }else if ([cmd isEqualToString:@"0620"]) {
         //读取事件类型3开关状态
         resultDic = @{
@@ -636,6 +696,36 @@ NSString *const mk_ad_contentKey = @"mk_ad_contentKey";
             @"interval":[MKBLEBaseSDKAdopter getDecimalStringWithHex:content range:NSMakeRange(0, content.length)],
         };
         operationID = mk_ad_taskReadAlarm3ReportIntervalOperation;
+    }else if ([cmd isEqualToString:@"0624"]) {
+        //读取事件类型3按次数退出状态下定位次数
+        resultDic = @{
+            @"count":[MKBLEBaseSDKAdopter getDecimalStringWithHex:content range:NSMakeRange(0, content.length)],
+        };
+        operationID = mk_ad_taskReadAlarm3ExitByReportMaxCountOperation;
+    }else if ([cmd isEqualToString:@"0625"]) {
+        //读取事件类型3按次数退出状态下上报间隔
+        resultDic = @{
+            @"interval":[MKBLEBaseSDKAdopter getDecimalStringWithHex:content range:NSMakeRange(0, content.length)],
+        };
+        operationID = mk_ad_taskReadAlarm3ExitByReportIntervalOperation;
+    }else if ([cmd isEqualToString:@"0626"]) {
+        //读取事件类型3按超时时间退出状态下时长
+        resultDic = @{
+            @"duration":[MKBLEBaseSDKAdopter getDecimalStringWithHex:content range:NSMakeRange(0, content.length)],
+        };
+        operationID = mk_ad_taskReadAlarm3ExitByAlarmMaxDurationOperation;
+    }else if ([cmd isEqualToString:@"0627"]) {
+        //读取事件类型3按超时时间退出状态下上报间隔
+        resultDic = @{
+            @"interval":[MKBLEBaseSDKAdopter getDecimalStringWithHex:content range:NSMakeRange(0, content.length)],
+        };
+        operationID = mk_ad_taskReadAlarm3ExitByAlarmReportIntervalOperation;
+    }else if ([cmd isEqualToString:@"0628"]) {
+        //读取事件类型3退出逻辑
+        resultDic = @{
+            @"logic":[MKBLEBaseSDKAdopter getDecimalStringWithHex:content range:NSMakeRange(0, content.length)],
+        };
+        operationID = mk_ad_taskReadAlarm3ReportingDataLogicOperation;
     }
     
     
@@ -801,6 +891,21 @@ NSString *const mk_ad_contentKey = @"mk_ad_contentKey";
     }else if ([cmd isEqualToString:@"0603"]) {
         //配置事件类型1上报间隔
         operationID = mk_ad_taskConfigAlarm1ReportIntervalOperation;
+    }else if ([cmd isEqualToString:@"0604"]) {
+        //配置事件类型1按次数退出状态下定位次数
+        operationID = mk_ad_taskConfigAlarm1ExitByReportMaxCountOperation;
+    }else if ([cmd isEqualToString:@"0605"]) {
+        //配置事件类型1按次数退出状态下上报间隔
+        operationID = mk_ad_taskConfigAlarm1ExitByReportIntervalOperation;
+    }else if ([cmd isEqualToString:@"0606"]) {
+        //配置事件类型1按超时时间退出状态下时长
+        operationID = mk_ad_taskConfigAlarm1ExitByAlarmMaxDurationOperation;
+    }else if ([cmd isEqualToString:@"0607"]) {
+        //配置事件类型1按超时时间退出状态下上报间隔
+        operationID = mk_ad_taskConfigAlarm1ExitByAlarmReportIntervalOperation;
+    }else if ([cmd isEqualToString:@"0608"]) {
+        //配置事件类型1退出逻辑
+        operationID = mk_ad_taskConfigAlarm1ReportingDataLogicOperation;
     }else if ([cmd isEqualToString:@"0610"]) {
         //配置事件类型2开关状态
         operationID = mk_ad_taskConfigAlarm2FunctionSwitchOperation;
@@ -813,6 +918,21 @@ NSString *const mk_ad_contentKey = @"mk_ad_contentKey";
     }else if ([cmd isEqualToString:@"0613"]) {
         //配置事件类型2上报间隔
         operationID = mk_ad_taskConfigAlarm2ReportIntervalOperation;
+    }else if ([cmd isEqualToString:@"0614"]) {
+        //配置事件类型2按次数退出状态下定位次数
+        operationID = mk_ad_taskConfigAlarm2ExitByReportMaxCountOperation;
+    }else if ([cmd isEqualToString:@"0615"]) {
+        //配置事件类型2按次数退出状态下上报间隔
+        operationID = mk_ad_taskConfigAlarm2ExitByReportIntervalOperation;
+    }else if ([cmd isEqualToString:@"0616"]) {
+        //配置事件类型2按超时时间退出状态下时长
+        operationID = mk_ad_taskConfigAlarm2ExitByAlarmMaxDurationOperation;
+    }else if ([cmd isEqualToString:@"0617"]) {
+        //配置事件类型2按超时时间退出状态下上报间隔
+        operationID = mk_ad_taskConfigAlarm2ExitByAlarmReportIntervalOperation;
+    }else if ([cmd isEqualToString:@"0618"]) {
+        //配置事件类型2退出逻辑
+        operationID = mk_ad_taskConfigAlarm2ReportingDataLogicOperation;
     }else if ([cmd isEqualToString:@"0620"]) {
         //配置事件类型3开关状态
         operationID = mk_ad_taskConfigAlarm3FunctionSwitchOperation;
@@ -825,6 +945,21 @@ NSString *const mk_ad_contentKey = @"mk_ad_contentKey";
     }else if ([cmd isEqualToString:@"0623"]) {
         //配置事件类型3上报间隔
         operationID = mk_ad_taskConfigAlarm3ReportIntervalOperation;
+    }else if ([cmd isEqualToString:@"0624"]) {
+        //配置事件类型3按次数退出状态下定位次数
+        operationID = mk_ad_taskConfigAlarm3ExitByReportMaxCountOperation;
+    }else if ([cmd isEqualToString:@"0625"]) {
+        //配置事件类型3按次数退出状态下上报间隔
+        operationID = mk_ad_taskConfigAlarm3ExitByReportIntervalOperation;
+    }else if ([cmd isEqualToString:@"0626"]) {
+        //配置事件类型3按超时时间退出状态下时长
+        operationID = mk_ad_taskConfigAlarm3ExitByAlarmMaxDurationOperation;
+    }else if ([cmd isEqualToString:@"0627"]) {
+        //配置事件类型3按超时时间退出状态下上报间隔
+        operationID = mk_ad_taskConfigAlarm3ExitByAlarmReportIntervalOperation;
+    }else if ([cmd isEqualToString:@"0628"]) {
+        //配置事件类型3退出逻辑
+        operationID = mk_ad_taskConfigAlarm3ReportingDataLogicOperation;
     }
     
     return [self dataParserGetDataSuccess:@{@"success":@(success)} operationID:operationID];

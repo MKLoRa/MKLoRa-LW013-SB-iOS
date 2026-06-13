@@ -21,6 +21,9 @@ NS_ASSUME_NONNULL_BEGIN
 /// 设备类型,   @"00":LR1110    @"10":L76
 @property (nonatomic, copy, readonly)NSString *deviceType;
 
+/// V1.0.7之后支持Alarm Type Settings新协议
+@property (nonatomic, assign, readonly)BOOL isV107;
+
 /// 连接设备
 /// @param peripheral 设备
 /// @param password 密码

@@ -448,6 +448,56 @@ NS_ASSUME_NONNULL_BEGIN
                             sucBlock:(void (^)(void))sucBlock
                          failedBlock:(void (^)(NSError *error))failedBlock;
 
+/// Exit By Report Count Settings.Max. Report Count.(V1.0.7)
+/// @param count 1~255.
+/// @param alarmType mk_ad_alarmType
+/// @param sucBlock Success callback
+/// @param failedBlock Failure callback
++ (void)ad_configAlarmExitByReportMaxCount:(NSInteger)count
+                                 alarmType:(mk_ad_alarmType)alarmType
+                                  sucBlock:(void (^)(void))sucBlock
+                               failedBlock:(void (^)(NSError *error))failedBlock;
+
+/// Exit By Report Count Settings.Report Interval.(V1.0.7)
+/// @param interval 10s~600s.
+/// @param alarmType mk_ad_alarmType
+/// @param sucBlock Success callback
+/// @param failedBlock Failure callback
++ (void)ad_configAlarmExitByReportInterval:(NSInteger)interval
+                                 alarmType:(mk_ad_alarmType)alarmType
+                                  sucBlock:(void (^)(void))sucBlock
+                               failedBlock:(void (^)(NSError *error))failedBlock;
+
+/// EXit By Alarm Duration Settings.Max. Alarm Duration.(V1.0.7)
+/// @param duration 10s~65535s.
+/// @param alarmType mk_ad_alarmType
+/// @param sucBlock Success callback
+/// @param failedBlock Failure callback
++ (void)ad_configAlarmExitByAlarmMaxDuration:(NSInteger)duration
+                                   alarmType:(mk_ad_alarmType)alarmType
+                                    sucBlock:(void (^)(void))sucBlock
+                                 failedBlock:(void (^)(NSError *error))failedBlock;
+
+/// EXit By Alarm Duration Settings.Report Interval.(V1.0.7)
+/// @param interval 10s~600s.
+/// @param alarmType mk_ad_alarmType
+/// @param sucBlock Success callback
+/// @param failedBlock Failure callback
++ (void)ad_configAlarmExitByAlarmReportInterval:(NSInteger)interval
+                                      alarmType:(mk_ad_alarmType)alarmType
+                                       sucBlock:(void (^)(void))sucBlock
+                                    failedBlock:(void (^)(NSError *error))failedBlock;
+
+/// Alarm Reporting Data Logic.(V1.0.7)
+/// @param logic logic.
+/// @param alarmType mk_ad_alarmType
+/// @param sucBlock Success callback
+/// @param failedBlock Failure callback
++ (void)ad_configAlarmReportingDataLogic:(mk_ad_alarmReportingDataLogic)logic
+                               alarmType:(mk_ad_alarmType)alarmType
+                                sucBlock:(void (^)(void))sucBlock
+                             failedBlock:(void (^)(NSError *error))failedBlock;
+
 @end
 
 NS_ASSUME_NONNULL_END

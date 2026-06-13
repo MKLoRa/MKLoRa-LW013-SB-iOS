@@ -82,6 +82,12 @@ typedef NS_ENUM(NSInteger, mk_ad_alarmBuzzerType) {
     mk_ad_alarmBuzzerType_alarm
 };
 
+typedef NS_ENUM(NSInteger, mk_ad_alarmReportingDataLogic) {
+    mk_ad_alarmReportingDataLogic_continuousAlarm,
+    mk_ad_alarmReportingDataLogic_exitByReportCount,
+    mk_ad_alarmReportingDataLogic_exitByAlarmDuration
+};
+
 @protocol mk_ad_indicatorSettingsProtocol <NSObject>
 
 @property (nonatomic, assign)BOOL LowPower;
