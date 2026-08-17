@@ -7,8 +7,6 @@ PODS:
   - FMDB/standard (2.7.12):
     - FMDB/Core
   - HHTransition (3.1.2)
-  - iOSDFULibrary (4.13.0):
-    - ZIPFoundation (= 0.9.11)
   - libxlsxwriter (1.1.9)
   - Masonry (1.1.0)
   - MJRefresh (3.7.9)
@@ -470,7 +468,6 @@ PODS:
     - MKCustomUIModule
   - MKLoRaWAN-AD/Functions (0.0.1):
     - HHTransition
-    - iOSDFULibrary (= 4.13.0)
     - MKBaseModuleLibrary
     - MKCustomUIModule
     - MKLoRaWAN-AD/ConnectModule
@@ -479,14 +476,17 @@ PODS:
     - MKLoRaWAN-AD/Expand
     - MKLoRaWAN-AD/SDK
     - MLInputDodger
+    - NordicDFU
   - MKLoRaWAN-AD/SDK (0.0.1):
     - MKBaseBleModule
   - MKLoRaWAN-AD/Target (0.0.1):
     - MKLoRaWAN-AD/Functions
   - MLInputDodger (1.5.2)
+  - NordicDFU (4.17.0):
+    - ZIPFoundation (= 0.9.20)
   - SSZipArchive (2.4.3)
   - Toast (4.1.1)
-  - ZIPFoundation (0.9.11)
+  - ZIPFoundation (0.9.20)
 
 DEPENDENCIES:
   - MKLoRaWAN-AD (from `../`)
@@ -497,7 +497,6 @@ SPEC REPOS:
     - CTMediator
     - FMDB
     - HHTransition
-    - iOSDFULibrary
     - libxlsxwriter
     - Masonry
     - MJRefresh
@@ -505,6 +504,7 @@ SPEC REPOS:
     - MKBaseModuleLibrary
     - MKCustomUIModule
     - MLInputDodger
+    - NordicDFU
     - SSZipArchive
     - Toast
     - ZIPFoundation
@@ -518,18 +518,18 @@ SPEC CHECKSUMS:
   CTMediator: 3f3578b525b3a46a7a2f92a99922ec40363f4269
   FMDB: 728731dd336af3936ce00f91d9d8495f5718a0e6
   HHTransition: 67c1bc632c4838e4eb28f07b9be1b927362ae07d
-  iOSDFULibrary: ae1bcb1cb921e6e3ff551755f6fdff1b77e07e15
   libxlsxwriter: b013eaa467bbf24336b71b6cac15a6fbaf4e613b
   Masonry: 678fab65091a9290e40e2832a55e7ab731aad201
   MJRefresh: ff9e531227924c84ce459338414550a05d2aea78
   MKBaseBleModule: 15aa067c4e408a473e025b1a768ebce00a7e5949
   MKBaseModuleLibrary: b57331db53cebd9c822ce5881ee84429088dc995
   MKCustomUIModule: 6304b13cf253c678c46bb6e1ec3bd2c3bb0f0a37
-  MKLoRaWAN-AD: 67ae8cf38b5f4d2f3b7aa71898fa324a30e444db
+  MKLoRaWAN-AD: 0a9087fcea46e3de3c93d277f23acec5a9b3aeb6
   MLInputDodger: 79a0e420a80d0d3bba122bf2639603cc76609ba8
+  NordicDFU: a9b14cc3f36c85f9056182d9e8f5ec2ada0d2156
   SSZipArchive: fe6a26b2a54d5a0890f2567b5cc6de5caa600aef
   Toast: 1f5ea13423a1e6674c4abdac5be53587ae481c4e
-  ZIPFoundation: b1f0de4eed33e74a676f76e12559ab6b75990197
+  ZIPFoundation: dfd3d681c4053ff7e2f7350bc4e53b5dba3f5351
 
 PODFILE CHECKSUM: c0bdf03cff413f3ba10f2cc9198be49a42db4c82
 
