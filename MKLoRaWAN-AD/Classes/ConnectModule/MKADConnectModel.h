@@ -21,6 +21,8 @@ NS_ASSUME_NONNULL_BEGIN
 /// 设备类型,   @"00":LR1110    @"10":L76
 @property (nonatomic, copy, readonly)NSString *deviceType;
 
+@property (nonatomic, copy, readonly)NSString *macAddress;
+
 /// V1.0.7之后支持Alarm Type Settings新协议
 @property (nonatomic, assign, readonly)BOOL isV107;
 
@@ -28,11 +30,13 @@ NS_ASSUME_NONNULL_BEGIN
 /// @param peripheral 设备
 /// @param password 密码
 /// @param deviceType 00:LR1110    10:L76
+/// @param macAddress macAddress
 /// @param sucBlock 成功回调
 /// @param failedBlock 失败回调
 - (void)connectDevice:(CBPeripheral *)peripheral
              password:(NSString *)password
            deviceType:(NSString *)deviceType
+           macAddress:(NSString *)macAddress
              sucBlock:(void (^)(void))sucBlock
           failedBlock:(void (^)(NSError *error))failedBlock;
 

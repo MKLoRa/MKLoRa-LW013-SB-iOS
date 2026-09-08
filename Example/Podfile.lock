@@ -446,52 +446,62 @@ PODS:
     - MJRefresh (~> 3.7.5)
     - MKBaseModuleLibrary
     - MKCustomUIModule/View/MKTextField
-  - MKLoRaWAN-AD (0.0.1):
-    - MKLoRaWAN-AD/ConnectModule (= 0.0.1)
-    - MKLoRaWAN-AD/CTMediator (= 0.0.1)
-    - MKLoRaWAN-AD/DatabaseManager (= 0.0.1)
-    - MKLoRaWAN-AD/Expand (= 0.0.1)
-    - MKLoRaWAN-AD/Functions (= 0.0.1)
-    - MKLoRaWAN-AD/SDK (= 0.0.1)
-    - MKLoRaWAN-AD/Target (= 0.0.1)
-  - MKLoRaWAN-AD/ConnectModule (0.0.1):
-    - MKBaseModuleLibrary
-    - MKLoRaWAN-AD/SDK
-  - MKLoRaWAN-AD/CTMediator (0.0.1):
-    - CTMediator
-    - MKBaseModuleLibrary
-  - MKLoRaWAN-AD/DatabaseManager (0.0.1):
-    - FMDB
-    - MKBaseModuleLibrary
-  - MKLoRaWAN-AD/Expand (0.0.1):
+  - MKIotDMApp/LoginManager (0.1.0):
+    - HHTransition
+    - MKIotDMApp/Network
+    - MLInputDodger
+  - MKIotDMApp/Network (0.1.0):
     - MKBaseModuleLibrary
     - MKCustomUIModule
-  - MKLoRaWAN-AD/Functions (0.0.1):
+  - MKLoRaWAN-AD (0.0.2):
+    - MKLoRaWAN-AD/ConnectModule (= 0.0.2)
+    - MKLoRaWAN-AD/CTMediator (= 0.0.2)
+    - MKLoRaWAN-AD/DatabaseManager (= 0.0.2)
+    - MKLoRaWAN-AD/Expand (= 0.0.2)
+    - MKLoRaWAN-AD/Functions (= 0.0.2)
+    - MKLoRaWAN-AD/SDK (= 0.0.2)
+    - MKLoRaWAN-AD/Target (= 0.0.2)
+  - MKLoRaWAN-AD/ConnectModule (0.0.2):
+    - MKBaseModuleLibrary
+    - MKLoRaWAN-AD/SDK
+  - MKLoRaWAN-AD/CTMediator (0.0.2):
+    - CTMediator
+    - MKBaseModuleLibrary
+  - MKLoRaWAN-AD/DatabaseManager (0.0.2):
+    - FMDB
+    - MKBaseModuleLibrary
+  - MKLoRaWAN-AD/Expand (0.0.2):
+    - MKBaseModuleLibrary
+    - MKCustomUIModule
+  - MKLoRaWAN-AD/Functions (0.0.2):
     - HHTransition
     - MKBaseModuleLibrary
     - MKCustomUIModule
+    - MKIotDMApp/LoginManager
     - MKLoRaWAN-AD/ConnectModule
     - MKLoRaWAN-AD/CTMediator
     - MKLoRaWAN-AD/DatabaseManager
     - MKLoRaWAN-AD/Expand
     - MKLoRaWAN-AD/SDK
     - MLInputDodger
-    - NordicDFU
-  - MKLoRaWAN-AD/SDK (0.0.1):
+    - NordicDFU (= 4.16.0)
+  - MKLoRaWAN-AD/SDK (0.0.2):
     - MKBaseBleModule
-  - MKLoRaWAN-AD/Target (0.0.1):
+  - MKLoRaWAN-AD/Target (0.0.2):
     - MKLoRaWAN-AD/Functions
   - MLInputDodger (1.5.2)
-  - NordicDFU (4.17.0):
-    - ZIPFoundation (= 0.9.20)
+  - NordicDFU (4.16.0):
+    - ZIPFoundation (= 0.9.19)
   - SSZipArchive (2.4.3)
   - Toast (4.1.1)
-  - ZIPFoundation (0.9.20)
+  - ZIPFoundation (0.9.19)
 
 DEPENDENCIES:
   - MKLoRaWAN-AD (from `../`)
 
 SPEC REPOS:
+  https://github.com/lovexiaoxia/MOKO-Specs.git:
+    - MKIotDMApp
   trunk:
     - CircleProgressBar
     - CTMediator
@@ -524,13 +534,14 @@ SPEC CHECKSUMS:
   MKBaseBleModule: 15aa067c4e408a473e025b1a768ebce00a7e5949
   MKBaseModuleLibrary: b57331db53cebd9c822ce5881ee84429088dc995
   MKCustomUIModule: 6304b13cf253c678c46bb6e1ec3bd2c3bb0f0a37
-  MKLoRaWAN-AD: 0a9087fcea46e3de3c93d277f23acec5a9b3aeb6
+  MKIotDMApp: 9b9e0ec6f10ce220384a82b0eaf1607be488c209
+  MKLoRaWAN-AD: df6d599c4906a8848a867a917f69f92e98f3734c
   MLInputDodger: 79a0e420a80d0d3bba122bf2639603cc76609ba8
-  NordicDFU: a9b14cc3f36c85f9056182d9e8f5ec2ada0d2156
+  NordicDFU: 116a4ec458945889f8e0e71759e03b23c39c3482
   SSZipArchive: fe6a26b2a54d5a0890f2567b5cc6de5caa600aef
   Toast: 1f5ea13423a1e6674c4abdac5be53587ae481c4e
-  ZIPFoundation: dfd3d681c4053ff7e2f7350bc4e53b5dba3f5351
+  ZIPFoundation: b8c29ea7ae353b309bc810586181fd073cb3312c
 
-PODFILE CHECKSUM: c0bdf03cff413f3ba10f2cc9198be49a42db4c82
+PODFILE CHECKSUM: d8109a2ac2ef6c0badc71f4a4fcd919e3b02c423
 
 COCOAPODS: 1.16.2

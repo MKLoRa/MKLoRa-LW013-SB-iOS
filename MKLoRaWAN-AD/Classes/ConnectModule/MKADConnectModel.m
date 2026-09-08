@@ -26,6 +26,8 @@
 /// 设备类型
 @property (nonatomic, copy)NSString *deviceType;
 
+@property (nonatomic, copy)NSString *macAddress;
+
 /// V1.0.7之后支持Alarm Type Settings新协议
 @property (nonatomic, assign)BOOL isV107;
 
@@ -51,6 +53,7 @@
 - (void)connectDevice:(CBPeripheral *)peripheral
              password:(NSString *)password
            deviceType:(NSString *)deviceType
+           macAddress:(NSString *)macAddress
              sucBlock:(void (^)(void))sucBlock
           failedBlock:(void (^)(NSError *error))failedBlock {
     dispatch_async(self.connectQueue, ^{
@@ -78,6 +81,7 @@
             return;
         }
         self.deviceType = deviceType;
+        self.macAddress = macAddress;
         NSString *tempFirmware = [self.firmware stringByReplacingOccurrencesOfString:@"V" withString:@""];
         tempFirmware = [tempFirmware stringByReplacingOccurrencesOfString:@"." withString:@""];
         self.isV107 = ([tempFirmware integerValue] >= 107);
