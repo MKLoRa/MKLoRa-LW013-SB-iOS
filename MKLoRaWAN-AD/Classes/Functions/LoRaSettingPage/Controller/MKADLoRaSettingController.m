@@ -116,7 +116,7 @@ MKADLoRaSettingAccountCellDelegate>
     }
     if (![MKIDMLoginManager sharedManager].isLoggedIn) {
         @weakify(self);
-        [[MKIDMLoginManager sharedManager] showLoginWithEnvFromViewController:self
+        [[MKIDMLoginManager sharedManager] showLoginFromViewController:self navigateToTabBar:NO
                                                                   completion:^{
             @strongify(self);
             [self addDeviceToCloud];
