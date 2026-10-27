@@ -1,1 +1,0 @@
-../Functions/IndicatorSettingsPage/Controller/MKADIndicatorSettingsController.h

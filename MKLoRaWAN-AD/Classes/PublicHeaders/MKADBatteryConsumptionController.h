@@ -1,1 +1,0 @@
-../Functions/BatteryConsumptionPage/Controller/MKADBatteryConsumptionController.h
