@@ -305,7 +305,7 @@ MKADAlarmLongPressCellDelegate>
 #pragma mark - UI
 - (void)loadSubViews {
     self.defaultTitle = [NSString stringWithFormat:@"Alarm Type%ld Settings",(long)(self.alartType + 1)];
-    [self.rightButton setImage:LOADICON(@"MKLoRaWAN-AD", @"MKADAlarmTypeSettingsController", @"ad_slotSaveIcon.png") forState:UIControlStateNormal];
+    [self.rightButton setImage:LOADICON(@"MKLoRaWAN-AD", @"MKADAlarmTypeSettingsController", @"ad_slotSaveIcon@2x.png") forState:UIControlStateNormal];
     [self.view addSubview:self.tableView];
     [self.tableView mas_makeConstraints:^(MASConstraintMaker *make) {
         make.left.mas_equalTo(0);
