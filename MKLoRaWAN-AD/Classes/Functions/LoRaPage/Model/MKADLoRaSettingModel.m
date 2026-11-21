@@ -396,13 +396,13 @@
     return success;
 }
 
+- (NSInteger)regionListIndex {
+    return (self.platform == 0 ? self.region : self.currentRegion);
+}
+
 - (BOOL)configRegion {
     __block BOOL success = NO;
-    NSInteger region = self.deviceRegion;
-    if (region > 1) {
-        region += 3;
-    }
-    [MKADInterface ad_configRegion:region sucBlock:^{
+    [MKADInterface ad_configRegion:self.deviceRegion sucBlock:^{
         success = YES;
         dispatch_semaphore_signal(self.semaphore);
     } failedBlock:^(NSError * _Nonnull error) {
