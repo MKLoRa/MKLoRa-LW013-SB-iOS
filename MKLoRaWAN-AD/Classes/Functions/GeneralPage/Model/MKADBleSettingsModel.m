@@ -114,6 +114,14 @@
     return @[@"-40dBm", @"-20dBm", @"-16dBm", @"-12dBm", @"-8dBm", @"-4dBm", @"0dBm", @"3dBm", @"4dBm"];
 }
 
+- (CGFloat)bleSettingsPageTxPowerRowHeight {
+    return 85.f;
+}
+
+- (NSString *)bleSettingsPageTxPowerNoteText {
+    return @"(-40,-20,-16,-12,-8,-4,0,+3,+4)";
+}
+
 - (BOOL)bleSettingsPageAlwaysShowBroadcastTimeout {
     return YES;
 }
