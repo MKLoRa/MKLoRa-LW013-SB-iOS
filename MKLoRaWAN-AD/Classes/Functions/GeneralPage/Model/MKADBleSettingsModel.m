@@ -9,15 +9,24 @@
 #import "MKADBleSettingsModel.h"
 
 #import "MKMacroDefines.h"
+#import "UIView+MKAdd.h"
+
+#import "MKHudManager.h"
+#import "MKAlertView.h"
 
 #import "MKADInterface.h"
 #import "MKADInterface+MKADConfig.h"
+#import "MKADConnectModel.h"
 
 @interface MKADBleSettingsModel ()
 
 @property (nonatomic, strong)dispatch_queue_t readQueue;
 
 @property (nonatomic, strong)dispatch_semaphore_t semaphore;
+
+@property (nonatomic, copy)NSString *passwordAsciiStr;
+
+@property (nonatomic, copy)NSString *confirmAsciiStr;
 
 @end
 
@@ -93,6 +102,60 @@
             }
         });
     });
+}
+
+#pragma mark - MKLoRaBleSettingsPageProtocol optional
+
+- (BOOL)hasLoginPassword {
+    return [MKADConnectModel shared].hasPassword;
+}
+
+- (NSArray<NSString *> *)bleSettingsPageTxPowerValues {
+    return @[@"-40dBm", @"-20dBm", @"-16dBm", @"-12dBm", @"-8dBm", @"-4dBm", @"0dBm", @"3dBm", @"4dBm"];
+}
+
+- (BOOL)bleSettingsPageAlwaysShowBroadcastTimeout {
+    return YES;
+}
+
+- (nullable UIImage *)bleSettingsPageSaveIcon {
+    return LOADICON(@"MKLoRaWAN-AD", @"MKADBleSettingsModel", @"ad_slotSaveIcon@2x.png");
+}
+
+- (void)bleSettingsPageDidSelectChangePassword {
+    @weakify(self);
+    MKAlertViewAction *cancelAction = [[MKAlertViewAction alloc] initWithTitle:@"Cancel" handler:^{
+    }];
+    
+    MKAlertViewAction *confirmAction = [[MKAlertViewAction alloc] initWithTitle:@"OK" handler:^{
+        @strongify(self);
+        [self setPasswordToDevice];
+    }];
+    MKAlertViewTextField *passwordField = [[MKAlertViewTextField alloc] initWithTextValue:@""
+                                                                              placeholder:@"Enter new password"
+                                                                            textFieldType:mk_normal
+                                                                                maxLength:8
+                                                                                  handler:^(NSString * _Nonnull text) {
+        @strongify(self);
+        self.passwordAsciiStr = text;
+    }];
+    
+    MKAlertViewTextField *confirmField = [[MKAlertViewTextField alloc] initWithTextValue:@""
+                                                                             placeholder:@"Enter new password again"
+                                                                           textFieldType:mk_normal
+                                                                               maxLength:8
+                                                                                 handler:^(NSString * _Nonnull text) {
+        @strongify(self);
+        self.confirmAsciiStr = text;
+    }];
+    
+    NSString *msg = @"Note:The password should be 8 characters.";
+    MKAlertView *alertView = [[MKAlertView alloc] init];
+    [alertView addAction:cancelAction];
+    [alertView addAction:confirmAction];
+    [alertView addTextField:passwordField];
+    [alertView addTextField:confirmField];
+    [alertView showAlertWithTitle:@"Change Password" message:msg notificationName:@"mk_ad_needDismissAlert"];
 }
 
 #pragma mark - interfae
@@ -247,6 +310,29 @@
 }
 
 #pragma mark - private method
+- (void)setPasswordToDevice {
+    NSString *password = self.passwordAsciiStr;
+    NSString *confirmpassword = self.confirmAsciiStr;
+    if (!ValidStr(password) || !ValidStr(confirmpassword) || password.length != 8 || confirmpassword.length != 8) {
+        [self.settingsController.view showCentralToast:@"The password should be 8 characters.Please try again."];
+        return;
+    }
+    if (![password isEqualToString:confirmpassword]) {
+        [self.settingsController.view showCentralToast:@"Password do not match! Please try again."];
+        return;
+    }
+    [[MKHudManager share] showHUDWithTitle:@"Setting..."
+                                     inView:self.settingsController.view
+                              isPenetration:NO];
+    [MKADInterface ad_configPassword:password sucBlock:^{
+        [[MKHudManager share] hide];
+        [self.settingsController.view showCentralToast:@"Success"];
+    } failedBlock:^(NSError * _Nonnull error) {
+        [[MKHudManager share] hide];
+        [self.settingsController.view showCentralToast:error.userInfo[@"errorInfo"]];
+    }];
+}
+
 - (void)operationFailedBlockWithMsg:(NSString *)msg block:(void (^)(NSError *error))block {
     moko_dispatch_main_safe(^{
         NSError *error = [[NSError alloc] initWithDomain:@"BleSettingsParams"

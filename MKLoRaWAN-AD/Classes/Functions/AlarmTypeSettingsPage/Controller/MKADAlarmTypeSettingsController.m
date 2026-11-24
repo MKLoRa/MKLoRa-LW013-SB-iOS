@@ -86,7 +86,7 @@ MKADAlarmLongPressCellDelegate>
 }
 
 - (CGFloat)tableView:(UITableView *)tableView heightForHeaderInSection:(NSInteger)section {
-    if (section == 0 || section == 1 || 3) {
+    if (section == 0 || section == 1 || section == 3) {
         return 10.f;
     }
     return 0.f;

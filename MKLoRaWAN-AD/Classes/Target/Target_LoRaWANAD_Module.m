@@ -10,7 +10,9 @@
 
 #import "MKADScanController.h"
 
-#import "MKADAboutController.h"
+#import "MKLoRaAboutController.h"
+
+#import "MKADAboutModel.h"
 
 @implementation Target_LoRaWANAD_Module
 
@@ -22,7 +24,9 @@
 
 /// 关于页面
 - (UIViewController *)Action_LoRaWANAD_Module_AboutController:(NSDictionary *)params {
-    return [[MKADAboutController alloc] init];
+    MKLoRaAboutController *vc = [[MKLoRaAboutController alloc] init];
+    vc.protocol = [[MKADAboutModel alloc] init];
+    return vc;
 }
 
 @end

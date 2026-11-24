@@ -31,8 +31,10 @@
 #import "MKADDeviceSettingModel.h"
 
 #import "MKADIndicatorSettingsController.h"
-#import "MKADDeviceInfoController.h"
+#import "MKLoRaDeviceInfoController.h"
 #import "MKADOnOffSettingsController.h"
+
+#import "MKADDeviceInfoModel.h"
 
 @interface MKADDeviceSettingController ()<UITableViewDelegate,
 UITableViewDataSource,
@@ -126,7 +128,10 @@ MKTextFieldCellDelegate>
     }
     if (indexPath.section == 5 && indexPath.row == 0) {
         //Device Info
-        MKADDeviceInfoController *vc = [[MKADDeviceInfoController alloc] init];
+        MKLoRaDeviceInfoController *vc = [[MKLoRaDeviceInfoController alloc] init];
+        MKADDeviceInfoModel *model = [[MKADDeviceInfoModel alloc] init];
+        model.deviceInfoController = vc;
+        vc.protocol = model;
         [self.navigationController pushViewController:vc animated:YES];
         return;
     }

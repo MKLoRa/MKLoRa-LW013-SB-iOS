@@ -12,6 +12,14 @@
 
 #import "MKADInterface.h"
 
+#import "MKLoRaUpdateController.h"
+#import "MKLoRaDebuggerController.h"
+
+#import "MKADUpdateModel.h"
+#import "MKADDebuggerModel.h"
+#import "MKADBatteryConsumptionController.h"
+#import "MKADSelftestController.h"
+
 @interface MKADDeviceInfoModel ()
 
 @property (nonatomic, strong)dispatch_queue_t readQueue;
@@ -53,9 +61,46 @@
             return ;
         }
         moko_dispatch_main_safe(^{
-            sucBlock();
+            if (sucBlock) {
+                sucBlock();
+            }
         });
     });
+}
+
+#pragma mark - MKLoRaDeviceInfoPageProtocol
+
+- (BOOL)deviceInfoPageShouldHandleFirmwareTap {
+    MKLoRaUpdateController *vc = [[MKLoRaUpdateController alloc] init];
+    vc.protocol = [[MKADUpdateModel alloc] init];
+    [self.deviceInfoController.navigationController pushViewController:vc animated:YES];
+    return YES;
+}
+
+- (void)deviceInfoPageDidSelectBatteryConsumption {
+    MKADBatteryConsumptionController *vc = [[MKADBatteryConsumptionController alloc] init];
+    [self.deviceInfoController.navigationController pushViewController:vc animated:YES];
+}
+
+- (void)deviceInfoPageDidSelectDebuggerWithMacAddress:(NSString *)macAddress {
+    MKLoRaDebuggerController *vc = [[MKLoRaDebuggerController alloc] init];
+    MKADDebuggerModel *debuggerModel = [[MKADDebuggerModel alloc] init];
+    debuggerModel.macAddress = macAddress;
+    vc.protocol = debuggerModel;
+    [self.deviceInfoController.navigationController pushViewController:vc animated:YES];
+}
+
+- (void)deviceInfoPageDidTripleTap {
+    MKADSelftestController *vc = [[MKADSelftestController alloc] init];
+    [self.deviceInfoController.navigationController pushViewController:vc animated:YES];
+}
+
+- (BOOL)deviceInfoPageShouldObserveDFUNotification {
+    return YES;
+}
+
+- (nullable NSString *)deviceInfoPageStartDfuNotificationName {
+    return @"mk_ad_startDfuProcessNotification";
 }
 
 #pragma mark - interface

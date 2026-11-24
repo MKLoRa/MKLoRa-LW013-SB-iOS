@@ -13,9 +13,12 @@
 
 #import "MKAlertView.h"
 
-#import "MKADLoRaController.h"
+#import "MKLoRaController.h"
+
 #import "MKADGeneralController.h"
 #import "MKADDeviceSettingController.h"
+
+#import "MKADLoRaPageModel.h"
 
 #import "MKADCentralManager.h"
 
@@ -35,6 +38,8 @@
 @end
 
 @implementation MKADTabBarController
+
+@dynamic delegate;
 
 - (void)dealloc {
     NSLog(@"MKADTabBarController销毁");
@@ -179,7 +184,8 @@
 }
 
 - (void)loadSubPages {
-    MKADLoRaController *loraPage = [[MKADLoRaController alloc] init];
+    MKLoRaController *loraPage = [[MKLoRaController alloc] init];
+    loraPage.protocol = [[MKADLoRaPageModel alloc] init];
     loraPage.tabBarItem.title = @"LORA";
     loraPage.tabBarItem.image = LOADICON(@"MKLoRaWAN-AD", @"MKADTabBarController", @"ad_lora_tabBarUnselected.png");
     loraPage.tabBarItem.selectedImage = LOADICON(@"MKLoRaWAN-AD", @"MKADTabBarController", @"ad_lora_tabBarSelected.png");

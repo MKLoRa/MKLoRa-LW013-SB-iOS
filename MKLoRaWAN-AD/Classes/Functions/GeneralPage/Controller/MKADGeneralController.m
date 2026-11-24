@@ -25,7 +25,9 @@
 #import "MKADGeneralPageModel.h"
 
 #import "MKADAlarmReportSettingsController.h"
-#import "MKADBleSettingsController.h"
+#import "MKLoRaBleSettingsController.h"
+
+#import "MKADBleSettingsModel.h"
 
 @interface MKADGeneralController ()<UITableViewDelegate,
 UITableViewDataSource,
@@ -98,7 +100,10 @@ MKTextFieldCellDelegate>
     }
     if (indexPath.section == 1 && indexPath.row == 0) {
         //Bluetooth Settings
-        MKADBleSettingsController *vc = [[MKADBleSettingsController alloc] init];
+        MKLoRaBleSettingsController *vc = [[MKLoRaBleSettingsController alloc] init];
+        MKADBleSettingsModel *model = [[MKADBleSettingsModel alloc] init];
+        model.settingsController = vc;
+        vc.protocol = model;
         [self.navigationController pushViewController:vc animated:YES];
         return;
     }

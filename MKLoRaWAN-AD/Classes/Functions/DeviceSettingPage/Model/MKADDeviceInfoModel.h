@@ -8,9 +8,16 @@
 
 #import <Foundation/Foundation.h>
 
+#import "MKLoRaDeviceInfoPageProtocol.h"
+
+@class UIViewController;
+
 NS_ASSUME_NONNULL_BEGIN
 
-@interface MKADDeviceInfoModel : NSObject
+@interface MKADDeviceInfoModel : NSObject<MKLoRaDeviceInfoPageProtocol>
+
+/// 当前展示设备信息的控制器（weak 持有），用于跳转子页面
+@property (nonatomic, weak)UIViewController *deviceInfoController;
 
 /**
  软件版本
@@ -28,7 +35,7 @@ NS_ASSUME_NONNULL_BEGIN
 @property (nonatomic, copy)NSString *hardware;
 
 /**
- 电池电压
+ 电池电压，单位mV
  */
 @property (nonatomic, copy)NSString *voltage;
 

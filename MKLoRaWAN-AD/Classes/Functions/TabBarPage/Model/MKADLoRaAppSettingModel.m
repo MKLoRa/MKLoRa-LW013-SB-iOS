@@ -12,6 +12,7 @@
 
 #import "MKADInterface.h"
 #import "MKADInterface+MKADConfig.h"
+#import "MKADMessageTypeController.h"
 
 @interface MKADLoRaAppSettingModel ()
 
@@ -133,6 +134,11 @@
         return NO;
     }
     return YES;
+}
+
+- (void)pushToMessageTypePageFromController:(UIViewController *)controller {
+    MKADMessageTypeController *vc = [[MKADMessageTypeController alloc] init];
+    [controller.navigationController pushViewController:vc animated:YES];
 }
 
 #pragma mark - getter
